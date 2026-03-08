@@ -1,0 +1,33 @@
+# SPDX-FileCopyrightText: Copyright (c) 2026, NVIDIA CORPORATION. All rights reserved.
+# SPDX-License-Identifier: Apache-2.0
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+#
+type: ray # Executor is chosen based on this field
+address: null # Optional direct Ray address (reserved for future direct-driver mode)
+jobs_api_url: null # Ray Jobs API endpoint, e.g. http://ray-head-svc:8265
+submission_mode: jobs_api # jobs_api | rayjob_manifest
+output_dir: ??? # Absolute or relative launcher staging directory
+runtime_env_working_dir: null # Optional path uploaded/used as Ray working_dir
+task_num_cpus: 1 # CPU reservation for each submitted Ray job entrypoint
+task_timeout_s: null # Optional timeout in seconds per task
+max_parallel_tasks: null # Optional scheduler hint for caller-side orchestration
+poll_interval_s: 5 # Status polling interval in seconds
+
+rayjob:
+  namespace: null # Required only for submission_mode=rayjob_manifest
+  name_prefix: nel-ray
+  service_account_name: null # Required only for submission_mode=rayjob_manifest
+  image: null # Required only for submission_mode=rayjob_manifest
+  ttl_seconds_after_finished: 86400
+  output_manifest_path: null # Optional manifest output path

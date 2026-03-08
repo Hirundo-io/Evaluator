@@ -1,0 +1,6 @@
+defaults:
+  - execution: ray/default
+
+execution:
+  output_dir: nel-results
+  jobs_api_url: http://ray-head-svc:8265

@@ -62,6 +62,13 @@ HPC cluster execution with automatic resource management and job scheduling.
 Cloud execution with on-demand GPU provisioning and automatic scaling.
 :::
 
+:::{grid-item-card} {octicon}`rocket;1.5em;sd-mr-1` Ray Executor
+:link: configuration/executors/ray
+:link-type: doc
+
+Distributed launcher execution on Ray/KubeRay, with one Ray job per benchmark task.
+:::
+
 ::::
 
 
@@ -102,7 +109,7 @@ Export to Google Sheets for easy sharing and analysis with stakeholders.
 
 ## Typical Workflow
 
-1. **Choose execution backend** (local, Slurm, Lepton AI)
+1. **Choose execution backend** (local, Slurm, Lepton AI, Ray/KubeRay)
 2. **Select example configuration** from the examples directory
 3. **Point to your model endpoint** (OpenAI-compatible API)
 4. **Launch evaluation** via CLI or Python API

@@ -309,6 +309,22 @@ class InfoCmd:
             eu = d.get("endpoint_url")
             if eu:
                 print(f"├── Endpoint URL: {eu}")
+        elif exec_type == "ray":
+            submission_id = d.get("ray_submission_id")
+            if submission_id:
+                print(f"├── Ray Submission ID: {submission_id}")
+            ray_job_name = d.get("ray_job_name")
+            if ray_job_name:
+                print(f"├── RayJob Name: {ray_job_name}")
+            rayjob_manifest_path = d.get("rayjob_manifest_path")
+            if rayjob_manifest_path:
+                print(f"├── RayJob Manifest: {rayjob_manifest_path}")
+            dashboard_url = d.get("ray_dashboard_url")
+            if dashboard_url:
+                print(f"├── Ray Dashboard URL: {dashboard_url}")
+            raw_status = d.get("status_detail_raw")
+            if raw_status:
+                print(f"├── Ray Status (raw): {raw_status}")
 
     def _show_logs_info(self, jobs: List[Tuple[str, JobData]]) -> None:
         logger.info("Log locations")
@@ -501,6 +517,17 @@ def _get_log_file_list(executor_type: str) -> list[tuple[str, str]]:
             (
                 "server-{SLURM_JOB_ID}.out",
                 "Model server logs when a deployment is used.",
+            ),
+        ]
+    if et == "ray":
+        return [
+            (
+                "stdout.log",
+                "Task stdout from Ray job entrypoint wrapper.",
+            ),
+            (
+                "stderr.log",
+                "Task stderr from Ray job entrypoint wrapper.",
             ),
         ]
     # local executor

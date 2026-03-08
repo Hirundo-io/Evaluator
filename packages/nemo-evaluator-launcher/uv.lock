@@ -1798,6 +1798,7 @@ dependencies = [
 all = [
     { name = "gsheets" },
     { name = "mlflow" },
+    { name = "ray" },
     { name = "wandb" },
 ]
 exporters = [
@@ -1810,6 +1811,9 @@ gsheets = [
 ]
 mlflow = [
     { name = "mlflow" },
+]
+ray = [
+    { name = "ray" },
 ]
 wandb = [
     { name = "wandb" },
@@ -1842,6 +1846,8 @@ requires-dist = [
     { name = "nemo-evaluator", specifier = ">=0.1.92" },
     { name = "python-dotenv", specifier = ">=1.0.0" },
     { name = "pyyaml", specifier = ">=6.0.0" },
+    { name = "ray", marker = "extra == 'all'" },
+    { name = "ray", marker = "extra == 'ray'", specifier = ">=2.49.0" },
     { name = "requests", specifier = ">=2.32.4" },
     { name = "simple-parsing", specifier = ">=0.1.7,<0.2.0" },
     { name = "structlog", specifier = ">=25.4.0,<26.0.0" },
@@ -1851,7 +1857,7 @@ requires-dist = [
     { name = "wandb", marker = "extra == 'exporters'" },
     { name = "wandb", marker = "extra == 'wandb'", specifier = ">=0.15.0" },
 ]
-provides-extras = ["mlflow", "wandb", "gsheets", "exporters", "all"]
+provides-extras = ["mlflow", "wandb", "gsheets", "ray", "exporters", "all"]
 
 [package.metadata.requires-dev]
 dev = [

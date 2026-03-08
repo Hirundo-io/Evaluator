@@ -38,7 +38,7 @@ class ConcreteExporter(BaseExporter):
 
     def supports_executor(self, executor_type: str) -> bool:
         """Concrete implementation for testing."""
-        return executor_type in ["local", "slurm", "gitlab", "lepton"]
+        return executor_type in ["local", "slurm", "ray", "gitlab", "lepton"]
 
 
 class TestBaseExporter:
@@ -207,6 +207,24 @@ class TestBaseExporter:
         }
         assert paths == expected
 
+    def test_get_job_paths_ray(self):
+        """Test get_job_paths for ray executor."""
+        exporter = ConcreteExporter()
+        job_data = JobData(
+            invocation_id="test123",
+            job_id="test123.0",
+            timestamp=123.0,
+            executor="ray",
+            data={"output_dir": "/tmp/ray"},
+        )
+        paths = exporter.get_job_paths(job_data)
+        expected = {
+            "artifacts_dir": Path("/tmp/ray/artifacts"),
+            "logs_dir": Path("/tmp/ray/logs"),
+            "storage_type": "local_filesystem",
+        }
+        assert paths == expected
+
     def test_get_job_paths_unknown_executor(self):
         """Test get_job_paths for unknown executor."""
         exporter = ConcreteExporter()
@@ -250,6 +268,7 @@ class TestBaseExporter:
         exporter = ConcreteExporter()
         assert exporter.supports_executor("local") is True
         assert exporter.supports_executor("slurm") is True
+        assert exporter.supports_executor("ray") is True
         assert exporter.supports_executor("gitlab") is True
         assert exporter.supports_executor("lepton") is True
         assert exporter.supports_executor("unknown") is False

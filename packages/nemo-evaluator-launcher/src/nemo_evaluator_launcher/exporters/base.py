@@ -117,5 +117,13 @@ class BaseExporter(ABC):
                 "storage_type": "local_filesystem",
             }
 
+        elif job_data.executor == "ray":
+            output_dir = Path(job_data.data["output_dir"])
+            return {
+                "artifacts_dir": output_dir / "artifacts",
+                "logs_dir": output_dir / "logs",
+                "storage_type": "local_filesystem",
+            }
+
         else:
             raise ValueError(f"Unknown executor: {job_data.executor}")

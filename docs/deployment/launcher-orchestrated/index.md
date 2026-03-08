@@ -57,6 +57,12 @@ Deploy on HPC clusters with Slurm workload manager. Ideal for large-scale evalua
 Deploy on Lepton AI cloud platform. Best for cloud-native deployments with managed infrastructure and auto-scaling.
 :::
 
+:::{grid-item-card} {octicon}`rocket;1.5em;sd-mr-1` Ray/KubeRay Execution
+:link: ray-kuberay
+:link-type: doc
+Run launcher tasks on Ray or KubeRay with one Ray job per evaluation task, targeting existing OpenAI-compatible endpoints.
+:::
+
 ::::
 
 ## Deployment Types
@@ -158,4 +164,5 @@ evaluation:
 Local Deployment <local>
 Slurm Deployment <slurm>
 Lepton Deployment <lepton>
+Ray/KubeRay Execution <ray-kuberay>
 ```

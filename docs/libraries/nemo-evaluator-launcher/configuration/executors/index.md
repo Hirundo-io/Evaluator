@@ -37,6 +37,13 @@ Execute large-scale evaluations on Slurm-managed high-performance computing clus
 Run evaluations on Lepton AI's hosted infrastructure with automatic model deployment and scaling.
 :::
 
+:::{grid-item-card} {octicon}`rocket;1.5em;sd-mr-1` Ray Executor
+:link: ray
+:link-type: doc
+
+Run evaluations on Ray or KubeRay by submitting one Ray job per benchmark task.
+:::
+
 ::::
 
 :::{toctree}
@@ -46,4 +53,5 @@ Run evaluations on Lepton AI's hosted infrastructure with automatic model deploy
 Local Executor <local>
 Slurm Executor <slurm>
 Lepton Executor <lepton>
+Ray Executor <ray>
 :::

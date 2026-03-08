@@ -57,6 +57,7 @@ class Cmd:
         executor_headers = {
             "slurm_job_id": "Slurm Job ID",
             "lepton_job_name": "Lepton Job Name",
+            "ray_submission_id": "Ray Submission ID",
             "pipeline_id": "Pipeline ID",
             "container": "Container",
         }

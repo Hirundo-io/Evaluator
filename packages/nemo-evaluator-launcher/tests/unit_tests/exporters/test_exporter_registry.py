@@ -62,7 +62,7 @@ class TestExporterConsistency:
     @pytest.mark.parametrize("exporter_name", ["local", "gsheets", "wandb", "mlflow"])
     def test_exporter_supports_executor_returns_bool(self, exporter_name):
         exporter = create_exporter(exporter_name)
-        for executor_type in ["local", "slurm", "gitlab", "unknown"]:
+        for executor_type in ["local", "slurm", "ray", "gitlab", "unknown"]:
             result = exporter.supports_executor(executor_type)
             assert isinstance(result, bool)
 
@@ -70,6 +70,7 @@ class TestExporterConsistency:
         exporter = LocalExporter()
         assert exporter.supports_executor("local") is True
         assert exporter.supports_executor("slurm") is True
+        assert exporter.supports_executor("ray") is True
         assert exporter.supports_executor("gitlab") is True
 
     def test_other_exporters_support_local(self):

@@ -26,7 +26,7 @@ Every configuration has four main sections:
 
 ```yaml
 defaults:
-  - execution: local     # Where to run: local, lepton, slurm
+  - execution: local     # Where to run: local, lepton, slurm, ray
   - deployment: none     # How to deploy: none, vllm, sglang, nim, trtllm, generic
   - _self_
 
@@ -123,6 +123,13 @@ Cloud execution with on-demand GPU provisioning. Ideal for production evaluation
 :link-type: doc
 
 HPC cluster execution with resource management. Best for large-scale evaluations and batch processing.
+:::
+
+:::{grid-item-card} {octicon}`rocket;1.5em;sd-mr-1` Ray
+:link: executors/ray
+:link-type: doc
+
+Ray/KubeRay execution for distributed CPU-first benchmark runs and Kubernetes-native scheduling.
 :::
 
 ::::

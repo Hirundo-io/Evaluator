@@ -207,12 +207,13 @@ class BuildConfigCmd:
     Examples:
       nel skills build-config -e local -d vllm -m chat -b standard
       nel skills build-config -e slurm -d nim -m reasoning -b standard code -x mlflow
+      nel skills build-config -e ray -d none -m chat -b standard
       nel skills build-config -e local -d vllm -m chat -b standard -o my_config.yaml
     """
 
     execution: str = field(
         alias=["-e"],
-        choices=["local", "slurm"],
+        choices=["local", "slurm", "ray"],
         help="Execution type",
     )
     deployment: str = field(

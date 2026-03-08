@@ -93,7 +93,7 @@ def build_config(
     Build a complete NEL config by combining excerpts.
 
     Args:
-        execution: Execution type (local, slurm)
+        execution: Execution type (local, slurm, ray)
         deployment: Deployment type (none, vllm, sglang, nim, trtllm)
         export: Export type (none, mlflow, wandb)
         model_type: Model type (base, chat, reasoning)
