@@ -96,6 +96,7 @@ jobs:
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
+        package: ["nemo-evaluator", "nemo-evaluator-launcher"]
         include:
           - package: "nemo-evaluator"
             module: "nemo_evaluator"
